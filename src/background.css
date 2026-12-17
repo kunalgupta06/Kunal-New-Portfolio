@@ -1,0 +1,95 @@
+/* Account for the sticky header when using in-page links, including deep links. */
+html { scroll-padding-top: 84px }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+}
+.background { --block-space: clamp(58px, 6vw, 92px) }
+.background section { scroll-margin-top: 36px }
+.background section:focus-visible, #intro:focus-visible { outline: none }
+.background section:focus-visible h2 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .18em }
+.profile-pair, #experience {
+  border-top: 1px solid var(--line);
+  padding-block: var(--block-space);
+}
+.profile-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(54px, 8vw, 130px);
+}
+.background h2 {
+  font-size: clamp(34px, 3.15vw, 48px);
+  line-height: 1.15;
+  font-weight: 660;
+  margin: 0 0 32px -.035em;
+}
+.background h2 span, .text-link, .employer { color: var(--accent) }
+.background h3 { font-weight: 610; letter-spacing: -.025em; line-height: 1.32 }
+.story p, .outcome, .job ul, .degrees p {
+  color: var(--muted);
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.68;
+  letter-spacing: -.009em;
+  text-wrap: pretty;
+}
+.story p + p { margin-top: 17px }
+.story .lead { color: var(--ink); font-size: clamp(20px, 1.56vw, 24px); line-height: 1.42; font-weight: 500; letter-spacing: -.024em }
+.text-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 560; cursor: pointer }
+.text-link:hover { text-decoration: underline; text-underline-offset: 4px }
+.story .text-link { margin-top: 14px }
+.degrees li + li { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line) }
+.degrees h3 { font-size: clamp(18px, 1.35vw, 21px); text-wrap: balance }
+.degrees p { margin-top: 4px; line-height: 1.5 }
+.study-meta, .period { font: 13px/1.55 "Geist Mono Variable", monospace; color: var(--muted) }
+.study-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 8px }
+.study-meta span + span { color: var(--accent); font-weight: 520 }
+#experience { padding-bottom: calc(var(--block-space) * .76); scroll-margin-top: 0 }
+#experience h2 { margin-bottom: 44px }
+.timeline > li { position: relative; display: grid; grid-template-columns: 29% 1fr; padding-left: 34px }
+.timeline > li:not(:last-child) { padding-bottom: 40px }
+.timeline > li:not(:last-child)::before {
+  content: ""; position: absolute; left: 6px; top: 15px; height: 100%; width: 1px;
+  background: color-mix(in srgb, var(--accent) 24%, var(--line));
+}
+.timeline > li::after {
+  content: ""; position: absolute; left: 1px; top: 10px; width: 11px; height: 11px;
+  border: 2px solid var(--accent); background: var(--bg); border-radius: 50%;
+}
+.timeline > li:first-child::after { background: var(--accent); box-shadow: 0 0 0 5px var(--soft) }
+.period { padding-top: 5px; white-space: nowrap }
+.job { max-width: 730px }
+.job h3 { font-size: clamp(21px, 1.75vw, 26px); letter-spacing: -.035em }
+.employer { margin-top: 3px; font-size: 17px; font-weight: 520 }
+.outcome { margin-top: 14px }
+.job summary { margin-top: 5px; list-style: none }
+.job summary::-webkit-details-marker { display: none }
+.job details[open] svg { transform: rotate(180deg) }
+.job ul { list-style: disc; padding-left: 20px; margin: 4px 0 8px; font-size: 16px }
+.job ul li + li { margin-top: 8px }
+.job ul li::marker { color: var(--accent) }
+.return { border-top: 1px solid var(--line); display: flex; justify-content: flex-end; padding: 19px 0 30px }
+.return a { color: var(--muted); font-size: 14px }
+
+@media (max-width: 1000px) {
+  .profile-pair { gap: 45px }
+  .timeline > li { grid-template-columns: 225px 1fr }
+}
+@media (max-width: 900px) {
+  html { scroll-padding-top: 71px }
+  nav.expanded { max-height: calc(100dvh - 71px); overflow-y: auto }
+}
+@media (max-width: 760px) {
+  .background { --block-space: 48px }
+  .profile-pair { grid-template-columns: 1fr; gap: 39px }
+  .background h2, #experience h2 { margin-bottom: 24px }
+  .timeline > li { display: block; padding-left: 25px }
+  .timeline > li:not(:last-child) { padding-bottom: 26px }
+  .period { margin-bottom: 9px }
+  .study-meta, .period { font-size: 12px }
+  .employer { font-size: 16px }
+  .outcome { margin-top: 11px }
+  .job ul { font-size: 15px }
+}
+@media print {
+  .job details > ul { display: block }
+  .job summary, .return { display: none }
+}

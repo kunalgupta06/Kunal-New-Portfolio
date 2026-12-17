@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fbfcfe, #090d16);
+  --surface: light-dark(white, #111825);
+  --ink: light-dark(#101929, #f3f6ff);
+  --muted: light-dark(#4b586e, #afbdd3);
+  --line: light-dark(#dfe5ef, #253045);
+  --accent: light-dark(#235fec, #80abff);
+  --soft: light-dark(#eff4ff, #172746);
+  --grid: light-dark(#c1d2eb, #314467);
+  --display: "Geist Variable", system-ui, sans-serif;
+  font-family: var(--display);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+:root[data-theme="light"] { color-scheme: light }
+:root[data-theme="dark"] { color-scheme: dark }
+body:has(dialog[open]) { overflow: hidden }
+button, a { cursor: pointer; transition: color .18s, background .18s, box-shadow .18s, transform .18s }
+button:hover, a:hover { color: var(--accent) }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+svg { stroke-width: 1.75; flex-shrink: 0 }
+.frame { width: min(86%, 1250px); margin-inline: auto }
+.skip { position: fixed; top: -100px; left: 12px; z-index: 5; background: var(--surface); padding: 10px }
+.skip:focus { top: 12px }
+header { position: sticky; top: 0; z-index: 3; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line) }
+.bar { height: 82px }
+.logo { font-weight: 780; font-size: 29px; letter-spacing: -.052em }
+.logo span, h1 span, .role, .highlights svg, article a { color: var(--accent) }
+nav { display: flex; gap: clamp(18px, 2.1vw, 36px); margin-left: 5vw }
+nav :is(button,a) { font-size: 14px; font-weight: 510; padding-block: 12px; color: var(--muted) }
+.tools { gap: 17px }
+.icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50% }
+.icon:hover, .popover button:hover { background: var(--soft) }
+.hamburger { display: none }
+.popover { position: absolute; z-index: 4; right: -18px; top: 46px; border-radius: 12px; padding: 5px; width: 157px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 12px 40px #08163919 }
+.popover button { display: flex; align-items: center; gap: 10px; width: 100%; border-radius: 8px; padding: 10px; text-transform: capitalize; font-size: 14px }
+.popover [aria-pressed=true] { color: var(--accent) }
+.resume, .actions button { display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; gap: 10px; font-weight: 550; font-size: 15px; padding: 0 22px; height: 50px; white-space: nowrap }
+.resume, .secondary { border: 1px solid color-mix(in srgb, var(--ink) 17%, var(--surface)); background: var(--surface); box-shadow: 0 2px 3px #09132904 }
+.resume { height: 39px; padding: 0 15px; font-size: 14px }
+
+.hero { display: grid; grid-template-columns: 51% 49%; align-items: center; min-height: clamp(580px, calc(100svh - 238px), 800px); padding-block: 46px }
+.intro { z-index: 1; padding-block: 10px }
+.status { gap: 11px; color: var(--muted); font-size: 14px; font-weight: 490 }
+.status span { background: light-dark(#10ad75,#45daa5); margin-left: 4px; width: 8px; height: 8px; border-radius: 100%; box-shadow: 0 0 0 4px #17bb7a1a }
+h1 { font-weight: 695; font-size: clamp(58px, 6.55vw, 98px); line-height: 1.08; margin: 23px 0 12px -.046em; letter-spacing: -.052em }
+.role { font-size: clamp(23px, 2.26vw, 34px); letter-spacing: -.035em; line-height: 1.2; font-weight: 575 }
+.bio { margin-top: 24px; max-width: 26em; font-size: clamp(17px, 1.35vw, 20px); color: var(--muted); line-height: 1.65; letter-spacing: -.01em; text-wrap: pretty }
+.actions { margin-top: 33px; gap: 14px }
+.primary { background: #225de6; color: white; box-shadow: 0 4px 12px #2962ff21 }
+.primary:hover { color: white; background: #174cc8; box-shadow: 0 6px 19px #2962ff30 }
+.actions button:hover { transform: translateY(-2px) }
+.social { gap: 25px; margin-top: 29px; color: var(--muted) }
+.social a { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; min-height: 40px }
+.network { position: relative; width: 107%; margin: -8px 0 -8px -2%; isolation: isolate }
+.network::before { content: ''; position: absolute; z-index: -1; inset: -3% -5% 2%; background: radial-gradient(circle, var(--grid) .95px, transparent 1.2px) center/18px 18px, radial-gradient(ellipse, #377dff12, transparent 70%); mask-image: radial-gradient(ellipse, black 34%, transparent 72%) }
+canvas { display: block; width: 100%; aspect-ratio: 606 / 492; height: auto; touch-action: pan-y; cursor: grab; border-radius: 12px }
+canvas:active { cursor: grabbing }
+figcaption { color: var(--muted); gap: 8px; font: 12px "Geist Mono Variable", monospace; margin-top: -18px; position: relative }
+figcaption .icon { width: 33px; height: 33px; margin-inline: -3px }
+figcaption .icon:first-of-type { margin-left: 10px }
+.highlights { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--line); padding-block: 40px 47px }
+.highlights > :is(a,button) { display: flex; align-items: center; text-align: left; gap: 18px; padding: 0 0 0 1vw }
+.highlights > :is(a,button) + :is(a,button) { border-left: 1px solid var(--line); padding-left: clamp(24px, 5vw, 84px) }
+.highlights span { display: grid; gap: 3px; color: var(--muted); font-size: 14px }
+.highlights strong { font-size: 16px; letter-spacing: -.02em; font-weight: 610; color: var(--ink) }
+.highlights > :is(a,button):hover strong { color: var(--accent) }
+
+dialog { inset: 0; margin: auto; max-width: min(560px,91vw); width: 100%; max-height: 82svh; border-radius: 18px; background: var(--surface); color: var(--ink); box-shadow: 0 22px 70px #0002; overscroll-behavior: contain }
+dialog::backdrop { background: #06122c60; backdrop-filter: blur(5px) }
+.sheet { padding: clamp(22px,4vw,36px) }
+h2 { font-size: 30px; font-weight: 650; letter-spacing: -.045em }
+article { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); overflow-wrap: anywhere }
+article h3 { font-weight: 600 }
+article a svg { display: inline }
+article p { color: var(--muted); margin-top: 6px; line-height: 1.6; font-size: 15px }
+@media (prefers-reduced-motion: no-preference) {
+  .intro, .network, dialog[open] { animation: reveal .45s ease-out }
+  @keyframes reveal { from { opacity: 0; transform: translateY(7px) } }
+}
+@media (prefers-reduced-motion: reduce) {
+  button, a { transition: none }
+  .actions button:hover { transform: none }
+}
+@media (max-width: 1100px) {
+  .frame { width: 90% }
+  .network { width: 103%; margin-left: 0 }
+  .bio { max-width: 95% }
+  nav { margin-left: 2vw; gap: 2vw }
+  .highlights > :is(a,button) + :is(a,button) { padding-left: 3vw }
+  .highlights > :is(a,button) { gap: 13px }
+}
+@media (max-width: 900px) {
+  .bar { height: 70px }
+  .hamburger { display: grid }
+  nav { display: none }
+  nav.expanded { display: grid; position: absolute; top: 100%; left: 0; width: 100%; gap: 0; padding: 14px 5%; margin: 0; background: var(--surface); box-shadow: 0 18px 24px #0001 }
+  nav :is(button,a) { text-align: left; font-size: 16px }
+  .tools { gap: 10px }
+  .highlights span { font-size: 12px }
+  .highlights strong { font-size: 14px }
+  .actions button { padding: 0 15px; font-size: 14px }
+  .actions { gap: 10px }
+  .hero { min-height: 525px }
+}
+@media (max-width: 760px) {
+  .frame { width: min(88%,540px) }
+  .hero { display: block; padding-block: 46px 35px }
+  .intro { padding-block: 0 }
+  h1 { font-size: clamp(42px, 13.3vw, 78px); margin-top: 22px; margin-bottom: 10px }
+  .role { font-size: clamp(17px, 5.5vw, 28px) }
+  .status { font-size: 13px }
+  .bio { margin-top: 19px; max-width: 100%; font-size: 16px }
+  .actions { margin-top: 25px }
+  .actions button { height: 46px; gap: 8px; padding: 0 clamp(10px, 4vw, 22px) }
+  .social { margin-top: 17px; gap: 20px }
+  .network { width: 106%; margin: 12px -3% 0 }
+  .network::before { inset-inline: -2% }
+  figcaption { margin-top: -4px; font-size: 11px }
+  .highlights { grid-template-columns: 1fr; padding-block: 15px 26px }
+  .highlights > :is(a,button), .highlights > :is(a,button) + :is(a,button) { border: 0; padding: 14px 0; gap: 19px }
+  .highlights strong { font-size: 16px }
+  .highlights span { font-size: 14px }
+  .tools { gap: 5px; margin-right: -7px }
+  .resume { padding: 0 11px; height: 36px; font-size: 13px }
+}
+@media (max-width: 370px) {
+  .actions button { padding-inline: 10px; font-size: 13px }
+  .social { gap: 16px }
+  .social a { font-size: 13px; gap: 6px }
+}
+@font-face {
+  font-family: "Geist Variable";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono Variable";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2");
+}
+
+

@@ -1,0 +1,65 @@
+#projects { padding-block: var(--block-space); border-top: 1px solid var(--line); scroll-margin-top: 0 }
+.gallery-head, .card-links, .study-bar { display:flex; justify-content:space-between; align-items:center; gap:10px }
+.gallery-head h2 { margin-bottom:0 }
+.gallery-head [role=status], .context, .study-bar span, .tech { font: 13px/1.5 "Geist Mono Variable",monospace }
+.gallery-head [role=status], .tech, .card-copy p, .study-body p, .empty-project p, .repo-link, .pending-link { color:var(--muted) }
+.filters, .tech { display:flex; gap:8px; flex-wrap:wrap }
+.filters { margin:26px 0 32px }
+.filters button { font-size:14px; font-weight:510; padding:9px 17px; border-radius:22px; border:1px solid var(--line); background:var(--surface) }
+.filters button:hover { border-color:var(--accent) }
+.filters [aria-pressed=true] { background:var(--ink); color:var(--bg); border-color:var(--ink) }
+.project-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px }
+.project-card, .empty-project { display:flex; flex-direction:column; border-radius:16px; border:1px solid var(--line); position:relative; background:var(--surface) }
+.project-card:has(.read-case:hover), .project-card:focus-within { border-color:color-mix(in srgb,var(--accent) 55%,var(--line)); box-shadow:0 9px 32px #1028580b }
+.plate {
+  color:var(--accent); position:relative; border-radius:15px 15px 0 0;
+  background-color:color-mix(in srgb, currentColor 8%,var(--surface));
+  background-image:radial-gradient(color-mix(in srgb,currentColor 15%,transparent) .9px, transparent 1px);
+  background-size:15px 15px;
+}
+.plate svg { display:block; width:100% }
+.plate.single-cell { color:light-dark(#187c86,#48d8c3) }
+.plate small { position:absolute; bottom:7px; right:12px; font-size:11px; color:var(--muted) }
+.plate.drug-discovery { color:light-dark(#7750be,#b89cff) }
+.plate.nobell { color:light-dark(#ac5909,#ffb067) }
+.plate.ice { color:var(--muted); background:var(--soft); --train:var(--accent); --validation:light-dark(#007c70,#47ddbf) }
+.plot { padding-block:0; overflow:visible }
+.card-copy { display:flex; flex:1; flex-direction:column; padding:22px 23px 12px }
+.context, .study-bar span { font-size:12px; color:var(--accent); font-weight:520 }
+.project-card h3, .empty-project h3 { font-size:clamp(20px,1.6vw,24px); margin:9px 0; text-wrap:balance }
+.card-copy p, .study-body p, .empty-project p { font-size:15px; line-height:1.62; text-wrap:pretty }
+.card-copy p { margin-bottom:20px }
+.tech { font-size:12px; gap:6px; margin-top:auto }
+.tech li { padding:3px 7px; border-radius:5px; background:color-mix(in srgb,var(--muted) 8%,transparent) }
+.card-links { margin-top:20px; border-top:1px solid var(--line); padding-top:5px }
+.read-case, .repo-link { font-size:14px }
+.read-case::before { position:absolute; inset:0; content:'' }
+.repo-link, .chart-controls a, .pending-link { display:inline-flex; gap:6px; align-items:center; position:relative; min-height:44px }
+.repo-link:hover { color:var(--accent) }
+.empty-project, .pending-link { background:var(--bg); border:1px dashed color-mix(in srgb,var(--muted) 44%,var(--line)); text-align:center; justify-content:center; align-items:center }
+.empty-project { padding:30px; min-height:220px }
+.empty-project svg { color:var(--muted); margin-bottom:12px }
+.pending-link { padding:10px; margin-top:24px; width:100%; border-radius:10px; font-size:14px }
+dialog.study { max-width:min(94vw,660px); max-height:90dvh; --inset:clamp(20px,4vw,36px) }
+.study-bar { position:sticky; top:0; z-index:1; background:var(--surface); padding:12px var(--inset); border-bottom:1px solid var(--line) }
+.study-body { padding:24px var(--inset) 32px }
+.study-body h2 { font-size:clamp(26px,3vw,36px); margin:0 0 16px }
+.study-body .plate { margin-top:22px; border-radius:12px }
+.study-body h3 { margin:22px 0 6px; font-size:18px }
+.study-body p { font-size:16px }
+.study-body .text-link { margin-top:16px }
+.chart-controls { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:4px 15px; padding:10px 18px; font-size:14px }
+.chart-controls input { width:100%; min-width:0; height:36px; accent-color:var(--accent) }
+.chart-controls output, .chart-controls a { grid-column:1/-1 }
+.chart-controls a { color:var(--accent); justify-self:start }
+.chart-controls a svg { width:14px }
+@media(max-width:1140px) { .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:760px) {
+  .project-grid { grid-template-columns:1fr; gap:20px }
+  .filters { margin:20px 0 22px; gap:6px }
+  .filters button { font-size:13px; padding:8px 12px }
+  .card-copy { padding:20px 18px 10px }
+  .gallery-head [role=status], .tech { font-size:11px }
+  .study-body p { font-size:15px }
+  .chart-controls { font-size:12px; padding:6px 12px }
+}
